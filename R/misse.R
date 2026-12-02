@@ -1428,16 +1428,18 @@ print.misse.fit <- function(x,...){
         print(x$fixed.eps)
         cat("\n")
     }
-    if(!is.null(x$psi.type) || x$psi.type != "none"){
-        if(x$psi.type == "m_only"){
-            cat("psi estimate reflects fossil tip sampling only. \n")
-        }
-        if(x$psi.type == "m+k"){
-            cat("psi estimate reflects both fossil edge and tip sampling. \n")
-        }
-        if(x$psi.type == "m+int"){
-            cat("psi estimate reflects stratigraphic interval sampling. \n")
-        }
+    if(!is.null(x$psi.type)){
+		if(x$psi.type != "none"){
+			if(x$psi.type == "m_only"){
+				cat("psi estimate reflects fossil tip sampling only. \n")
+			}
+			if(x$psi.type == "m+k"){
+				cat("psi estimate reflects both fossil edge and tip sampling. \n")
+			}
+			if(x$psi.type == "m+int"){
+				cat("psi estimate reflects stratigraphic interval sampling. \n")
+			}
+		}
     }
 }
 

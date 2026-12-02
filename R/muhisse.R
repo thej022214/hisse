@@ -1634,12 +1634,14 @@ print.muhisse.fit <- function(x,...){
     cat("\n")
     print(par.list)
     cat("\n")
-    if(!is.null(x$psi.type) || x$psi.type != "none"){
-        if(x$psi.type == "m_only"){
-            cat("psi estimate reflects fossil tip sampling only. \n")
-        }else{
-            cat("psi estimate reflects both fossil edge and tip sampling. \n")
-        }
+    if(!is.null(x$psi.type)){
+		if(x$psi.type != "none"){
+			if(x$psi.type == "m_only"){
+				cat("psi estimate reflects fossil tip sampling only. \n")
+			}else{
+				cat("psi estimate reflects both fossil edge and tip sampling. \n")
+			}
+		}
     }
 }
 
