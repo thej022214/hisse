@@ -1428,7 +1428,7 @@ print.misse.fit <- function(x,...){
         print(x$fixed.eps)
         cat("\n")
     }
-    if(!is.null(x$psi.type)){
+    if(!is.null(x$psi.type) || x$psi.type != "none"){
         if(x$psi.type == "m_only"){
             cat("psi estimate reflects fossil tip sampling only. \n")
         }

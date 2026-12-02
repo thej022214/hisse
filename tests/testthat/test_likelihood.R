@@ -933,7 +933,7 @@ test_that("MiSSE_fossil_test4", {
 	m <- length(fossil.taxa)
 	x_times <- split.times
 	y_times <- fossil.ages
-	k <- 0
+	k <- NULL
 
 	starting.point.code <- hisse:::starting.point.generator.fossils(n.tax=n, k=1, samp.freq.tree=1, q.div=5, fossil.taxa=fossil.taxa, fossil.ages=fossil.ages, no.k.samples=k, split.times=split.times, get.likelihood=TRUE)
 

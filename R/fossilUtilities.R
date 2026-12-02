@@ -105,8 +105,18 @@ GetStratigraphicIntervals <- function(phy, f) {
 }
 
 
+#GetSpeciesFossils <- function(f){
+#	f <- f[f$fossiltype_long != "surviving_terminal", ]
+#	f <- f[order(f$timefrompresent), ]
+#	f <- f[!duplicated(f$tipwardnode), ]
+#	f$order_on_branch <- 1
+
+#	return(f)
+#}
+
+
 ProcessSimSample <- function(phy, f){
-    
+
     #Step 1: Get MRCA of K samples for table. We want MRCA1, MRCA2, TIMEFROMPRESENT, Trait
     k.samples <- f[which(f$has_sampled_descendant == TRUE),]
     tmp.k.samples <- as.list(1:length(k.samples$tipwardnode))

@@ -885,16 +885,33 @@ plot.misse.states <- function(x, rate.param = "net.div", type = "fan", show.tip.
     tree.to.plot <- hisse.results[[1]]$phy
     #    rate.tree <- contMapGivenAnc(tree=hisse.object$phy, x=ConvertToRate(hisse.object$tip.mat, rate.vector= rate.vector), plot=FALSE, anc.states=ConvertToRate(hisse.object$node.mat, rate.vector= rate.vector), ...)
     rate.lims <- range(c(rates.tips, rates.internal))
-    if(!is.null(rate.range)) {
-        if(min(rate.range) > min(rate.lims) | max(rate.range) < max(rate.lims)) {
-            warning(paste("Did not override rate.lims: the specified rate.range (", rate.range[1], ", ", rate.range[2], ") did not contain all the values for the observed rates (", rate.lims[1], ", ", rate.lims[2], ")"))
-        } else {
-            rate.lims <- rate.range
-        }
-    }
-    rate.lims[1] <- rate.lims[1] - lims.percentage.correction*abs(rate.lims[1])
-    rate.lims[2] <- rate.lims[2] + lims.percentage.correction*abs(rate.lims[2])
     
+	# OG
+	#if(!is.null(rate.range)) {
+    #    if(min(rate.range) > min(rate.lims) | max(rate.range) < max(rate.lims)) {
+    #        warning(paste("Did not override rate.lims: the specified rate.range (", rate.range[1], ", ", rate.range[2], ") did not contain all the values for the observed rates (", rate.lims[1], ", ", rate.lims[2], ")"))
+   #     } else {
+    #        rate.lims <- rate.range
+    #    }
+    #}
+    #rate.lims[1] <- rate.lims[1] - lims.percentage.correction*abs(rate.lims[1])
+    #rate.lims[2] <- rate.lims[2] + lims.percentage.correction*abs(rate.lims[2])
+    
+	#new:
+	if (!is.null(rate.range)) {
+	  rates.tips <- pmin(pmax(rates.tips, rate.range[1]), rate.range[2])
+	  rates.internal <- pmin(pmax(rates.internal, rate.range[1]), rate.range[2])
+	  rate.lims <- rate.range
+	} else {
+	  rate.lims <- range(c(rates.tips, rates.internal))
+	}
+
+	rate.lims[1] <- rate.lims[1] -
+	  lims.percentage.correction * abs(rate.lims[1])
+	rate.lims[2] <- rate.lims[2] +
+	  lims.percentage.correction * abs(rate.lims[2])
+	
+	
     rate.tree <- contMapGivenAnc(tree= tree.to.plot, x=rates.tips, plot=FALSE, anc.states=rates.internal, lims=rate.lims)
     #change colors
     rate.colors <- colorRampPalette(rate.colors, space="Lab")(length(rate.tree$cols))
