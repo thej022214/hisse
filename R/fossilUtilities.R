@@ -80,7 +80,6 @@ GetFossils <- function(phy, psi=0.1) {
             }
         }
     }
-    
     fossils <- fossils[order(fossils$timefrompresent),]
     
     return(fossils)
@@ -105,14 +104,18 @@ GetStratigraphicIntervals <- function(phy, f) {
 }
 
 
-#GetSpeciesFossils <- function(f){
-#	f <- f[f$fossiltype_long != "surviving_terminal", ]
-#	f <- f[order(f$timefrompresent), ]
-#	f <- f[!duplicated(f$tipwardnode), ]
-#	f$order_on_branch <- 1
-
-#	return(f)
-#}
+GetSpeciesFossils <- function(f){
+	#Remove fossils belonging to sampled extant species:
+	f <- f[f$fossiltype_long != "surviving_terminal",]
+	#Order fossils from youngest to oldest:
+	f <- f[order(f$timefrompresent),]
+	#Retain the most recent fossil on each original edge:
+	f <- f[!duplicated(f$tipwardnode),]
+	#Each species now has only one fossil occurrence:
+	f$order_on_branch <- rep(1, nrow(f))
+	
+	return(f)
+}
 
 
 ProcessSimSample <- function(phy, f){
